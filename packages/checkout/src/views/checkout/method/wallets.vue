@@ -4,7 +4,7 @@
       <f-info v-if="isOnlyWallets" />
       <f-price />
     </template>
-    <f-fields-customer />
+    <f-field-email />
     <f-fields-custom />
     <f-fields-user />
     <f-subscription-wrapper />
@@ -18,7 +18,7 @@
 import FContainer from '@/components/base/container'
 import FInfo from '@/components/info'
 import FPrice from '@/components/price'
-import FFieldsCustomer from '@/components/fields/customer'
+import FFieldEmail from '@/components/fields/email'
 import FFieldsCustom from '@/components/fields/custom'
 import FFieldsUser from '@/components/fields/user'
 import FSubscriptionWrapper from '@/components/subscription-wrapper'
@@ -33,7 +33,7 @@ export default {
     FContainer,
     FInfo,
     FPrice,
-    FFieldsCustomer,
+    FFieldEmail,
     FFieldsCustom,
     FFieldsUser,
     FSubscriptionWrapper,
