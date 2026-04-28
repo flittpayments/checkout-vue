@@ -1,5 +1,10 @@
 <template>
-  <f-button-success-pay v-if="show" :disabled="disabled" @click="click" />
+  <f-button-success-pay
+    v-if="show"
+    :class="$style.style"
+    :disabled="disabled"
+    @click="click"
+  />
 </template>
 
 <script>
@@ -33,3 +38,9 @@ export default {
   },
 }
 </script>
+
+<style lang="scss" module>
+.style {
+  margin-top: px-to-rem(20px);
+}
+</style>
