@@ -17,6 +17,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:localhost": "node scripts/build.mjs --public-path=http://localhost:3000/ --saas_template_name=flitt --saas_cdn_url=https://sandbox.pay.flitt.dev/icons/dist/ --api_domain=sandbox.pay.flitt.dev --sentry_dsn= --environment=development",
+    "changelog": "python3 scripts/get_releases_data.py > scripts/releases_data.json",
     "dev": "node scripts/dev.mjs --public-path=https://checkout/ --saas_template_name=flitt --saas_cdn_url=https://sandbox.pay.flitt.dev/icons/dist/ --api_domain=sandbox.pay.flitt.dev --sentry_dsn= --environment=development",
     "eslint:fix": "eslint src/**/*.{js,vue} --fix",
     "lint": "vue-cli-service lint",
