@@ -118,7 +118,6 @@ module.exports = defineConfig({
             })
             .end()
           .output
-            .filename('[name].js')
             .crossOriginLoading('anonymous')
             .end()
           .plugin('copy')
@@ -134,11 +133,6 @@ module.exports = defineConfig({
               return [{
                 ...options,
                 ignoreOrder: true,
-                filename: '[name].css',
-                insert: function(linkTag) {
-                  linkTag.removeAttribute && linkTag.removeAttribute('crossorigin')
-                  document.head.appendChild(linkTag)
-                },
               }]
             })
             .end()
