@@ -53,11 +53,17 @@ export default {
       }).$mount()
     },
     append() {
-      if (this.noAppend) return
       if (!this.show) return
-      this.vm_wallets.className = this.$attrs.classname
-      this.vm_wallets.load = false
-      this.$el.appendChild(this.vm_wallets.$el)
+
+      if (this.noAppend) {
+        if (this.vm_wallets.$el.parentNode === this.$el) {
+          this.vm_wallets.$el.remove()
+        }
+      } else {
+        this.vm_wallets.className = this.$attrs.classname
+        this.vm_wallets.load = false
+        this.$el.appendChild(this.vm_wallets.$el)
+      }
     },
   },
 }
