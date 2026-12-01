@@ -321,11 +321,7 @@ class Store extends Model {
       model.attr('tabs'),
       this.state.options.methods_disabled
     )
-    this.state.options.methods = methods(
-      this.state.options.methods,
-      tabs_order(model.attr('tabs_order'), this.state.tabs),
-      this.state.options.methods_disabled
-    )
+    this.initMethods(tabs_order(model.attr('tabs_order'), this.state.tabs))
     this.state.options.most_popular_icons = most_popular_icons(this.state.tabs)
 
     this.state.fields_customer = model.attr('customer_required_data') || []
@@ -376,6 +372,7 @@ class Store extends Model {
     )
 
     this.initFavicon()
+    this.initMethodsDisabled()
     this.initMethods()
     this.initLang()
     this.initCssDevice()
@@ -385,16 +382,15 @@ class Store extends Model {
     this.initShowWalletsTab()
     initCssVariable(this.state.css_variable)
     this.initTotalAmount()
-    this.initMethodsDisabled()
   }
   initFavicon() {
     if (!this.state.options.full_screen) return
     initFavicon()
   }
-  initMethods() {
+  initMethods(server) {
     this.state.options.methods = methods(
       this.state.options.methods,
-      this.state.options.methods,
+      server || this.state.options.methods,
       this.state.options.methods_disabled
     )
   }
@@ -499,10 +495,11 @@ class Store extends Model {
       config.fields_custom = config.fields_custom || this.state.fields_custom
 
       this.setState(config)
+      this.initMethodsDisabled()
+      this.initMethods()
       this.initLang()
       this.initHasFields()
       this.initTotalAmount()
-      this.initMethodsDisabled()
     })
   }
   loadCardImg() {
