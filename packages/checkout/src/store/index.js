@@ -683,7 +683,11 @@ class Store extends Model {
 
     let name = methods.includes(active) ? active : methods[0]
 
-    if (name === 'wallets' && !this.state.showWalletsTab) {
+    if (
+      name === 'wallets' &&
+      (!this.state.showWalletsTab ||
+        (this.state.isOnlyCard && isBreakpointDownLg))
+    ) {
       name = methods.filter(removeWallets)[0]
     }
 
