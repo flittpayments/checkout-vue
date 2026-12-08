@@ -196,14 +196,14 @@ class Store extends Model {
 
     this.setState({
       params: {
-        amount,
+        amount: Number(amount),
         currency,
         merchant_id,
         email,
         order_id,
         verification_type,
       },
-      total_amount: actual_amount || amount,
+      total_amount: Number(actual_amount || amount),
     })
   }
   cardSuccess(data) {
