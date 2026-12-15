@@ -25,7 +25,7 @@ const {
 } = process.env
 const PUBLIC_URL = new URL(PUBLIC_PATH, 'https://checkout')
 const COMMITHASH = run('git rev-parse HEAD')
-const VERSION = (BRANCH || run('git branch --show-current')).replace(
+const RELEASE = (BRANCH || run('git branch --show-current')).replace(
   'origin/',
   ''
 )
@@ -145,7 +145,7 @@ module.exports = defineConfig({
           .plugin('banner')
             .use(webpack.BannerPlugin, [{
               banner: [
-                VERSION,
+                RELEASE,
                 'commithash',
                 COMMITHASH,
                 new Date().toUTCString(),
@@ -245,7 +245,7 @@ module.exports = defineConfig({
         .end()
       .plugin('define-plugin')
         .use(webpack.DefinePlugin, [stringify({
-          VERSION,
+          RELEASE,
           COMMITHASH,
           ENVIRONMENT,
           SENTRY_DSN,
